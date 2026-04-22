@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face_AI — Real-Time Emotion Recognition</title>
+  <meta name="description" content="Real-time facial emotion recognition demo by HarshaVardhan3002" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+<header class="hero">
+  <nav class="nav">
+    <div class="brand">
+      <span class="logo">Face_AI</span>
+      <span class="tag">by <a href="https://github.com/HarshaVardhan3002" target="_blank" rel="noopener">HarshaVardhan3002</a></span>
+    </div>
+    <div class="links">
+      <a href="#demo">Demo</a>
+      <a href="#how">How it works</a>
+      <a href="https://github.com/HarshaVardhan3002/Face_AI" target="_blank" rel="noopener">GitHub &#8599;</a>
+    </div>
+  </nav>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="badge">Computer Vision &middot; Deep Learning &middot; Real-Time</span>
+      <h1>Detect how a face <em>feels</em>, in real time.</h1>
+      <p class="lede">
+        Face_AI is an end-to-end CNN pipeline that locates faces in an image or webcam
+        stream and classifies them across <strong>seven emotions</strong> &mdash; with
+        sub-50&nbsp;ms inference on CPU. Try it below.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn primary" href="#demo">Try the live demo</a>
+        <a class="btn ghost" href="https://github.com/HarshaVardhan3002/Face_AI" target="_blank" rel="noopener">View code on GitHub</a>
+      </div>
+      <ul class="stats">
+        <li><strong>7</strong><span>emotion classes</span></li>
+        <li><strong>&lt;50&nbsp;ms</strong><span>per-frame latency</span></li>
+        <li><strong>3</strong><span>pluggable face detectors</span></li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit">
+        <div class="chip c1">Angry</div>
+        <div class="chip c2">Happy</div>
+        <div class="chip c3">Sad</div>
+        <div class="chip c4">Surprised</div>
+        <div class="chip c5">Neutral</div>
+        <div class="chip c6">Fearful</div>
+        <div class="chip c7">Disgusted</div>
+        <div class="core">:)</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ DEMO ============ -->
+  <section id="demo" class="section">
+    <div class="section-header">
+      <h2>Interactive demo</h2>
+      <p>Pick either option &mdash; nothing is uploaded beyond your own machine when you run this locally.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="webcam">Live webcam</button>
+      <button class="tab" data-tab="upload">Upload an image</button>
+    </div>
+
+    <!-- Webcam panel -->
+    <section class="panel" data-panel="webcam">
+      <div class="demo-grid">
+        <div class="demo-card">
+          <div class="card-header">
+            <h3>Your camera</h3>
+            <span class="status" id="webcamStatus">Idle</span>
+          </div>
+          <div class="video-wrap">
+            <video id="webcam" autoplay playsinline muted></video>
+            <canvas id="webcamOverlay"></canvas>
+          </div>
+          <div class="controls">
+            <button id="btnStart" class="btn primary">Start camera</button>
+            <button id="btnStop" class="btn ghost" disabled>Stop</button>
+            <label class="interval">
+              Detect every
+              <select id="intervalMs">
+                <option value="400">0.4 s</option>
+                <option value="700" selected>0.7 s</option>
+                <option value="1200">1.2 s</option>
+                <option value="2000">2.0 s</option>
+              </select>
+            </label>
+          </div>
+          <p class="hint">Grant camera permission when your browser asks. Frames are sent to the local Flask server for inference; nothing leaves your machine.</p>
+        </div>
+
+        <div class="demo-card">
+          <div class="card-header">
+            <h3>Model output</h3>
+            <span class="status" id="latency">&mdash;</span>
+          </div>
+          <div class="verdict" id="verdict">
+            <div class="verdict-emoji" id="verdictEmoji">🙂</div>
+            <div class="verdict-label" id="verdictLabel">Waiting for a face&hellip;</div>
+          </div>
+          <div class="bars" id="bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upload panel -->
+    <section class="panel hidden" data-panel="upload">
+      <div class="demo-grid">
+        <div class="demo-card">
+          <div class="card-header">
+            <h3>Upload a photo</h3>
+            <span class="status" id="uploadStatus">Idle</span>
+          </div>
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept="image/*" hidden />
+            <div class="dz-inner">
+              <div class="dz-icon">📁</div>
+              <div class="dz-title">Drag &amp; drop an image</div>
+              <div class="dz-sub">or click to browse &mdash; JPG / PNG, up to 16&nbsp;MB</div>
+            </div>
+          </label>
+          <div class="preview-wrap">
+            <img id="previewImg" alt="" />
+          </div>
+          <div class="controls">
+            <button id="btnAnalyze" class="btn primary" disabled>Analyze</button>
+            <button id="btnClear" class="btn ghost" disabled>Clear</button>
+          </div>
+        </div>
+
+        <div class="demo-card">
+          <div class="card-header">
+            <h3>Result</h3>
+            <span class="status" id="uploadLatency">&mdash;</span>
+          </div>
+          <div class="verdict" id="uploadVerdict">
+            <div class="verdict-emoji" id="uploadEmoji">🖼️</div>
+            <div class="verdict-label" id="uploadLabel">Upload an image to begin.</div>
+          </div>
+          <div class="bars" id="uploadBars"></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section id="how" class="section alt">
+    <div class="section-header">
+      <h2>How it works</h2>
+      <p>A three-stage pipeline, each stage swappable behind an interface.</p>
+    </div>
+    <div class="pipeline">
+      <div class="stage">
+        <div class="stage-num">1</div>
+        <h4>Face localization</h4>
+        <p>dlib HOG/MMOD, OpenCV DNN, or MTCNN &mdash; selected at runtime. All three implement the same <code>FaceDetector</code> interface.</p>
+      </div>
+      <div class="arrow">&rarr;</div>
+      <div class="stage">
+        <div class="stage-num">2</div>
+        <h4>Preprocessing</h4>
+        <p>Each detected face is cropped, converted to grayscale, and normalised to a (48, 48, 1) tensor.</p>
+      </div>
+      <div class="arrow">&rarr;</div>
+      <div class="stage">
+        <div class="stage-num">3</div>
+        <h4>CNN classification</h4>
+        <p>A Keras CNN returns a 7-way softmax. Results are serialised into JSON with bounding boxes and per-emotion confidence.</p>
+      </div>
+    </div>
+
+    <div class="about">
+      <div class="about-card">
+        <h3>Why it's recruiter-friendly</h3>
+        <p>
+          Instead of asking you to run a desktop OpenCV window, this repo ships with
+          a Flask app and a modern landing page. Clone, <code>pip install</code>,
+          <code>python app.py</code>, and you're seeing the model work in your browser &mdash;
+          webcam or upload, your choice.
+        </p>
+        <p class="small">
+          Detector backend in use on this server: <code>{{ backend }}</code>.
+        </p>
+      </div>
+      <div class="about-card">
+        <h3>What to read next</h3>
+        <ul>
+          <li><code>Face_AI/app.py</code> &mdash; the Flask serving layer (~150 LOC)</li>
+          <li><code>emotion_analyzer/emotion_detector.py</code> &mdash; the orchestrator</li>
+          <li><code>emotion_analyzer/face_detection_*.py</code> &mdash; three swappable detectors</li>
+          <li><code>training/facial Emotions.ipynb</code> &mdash; the training notebook</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div>Built with TensorFlow, OpenCV, dlib, and Flask by
+    <a href="https://github.com/HarshaVardhan3002" target="_blank" rel="noopener">HarshaVardhan3002</a>.
+  </div>
+  <div>MIT Licensed &middot; <a href="https://github.com/HarshaVardhan3002/Face_AI" target="_blank" rel="noopener">Source on GitHub</a></div>
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

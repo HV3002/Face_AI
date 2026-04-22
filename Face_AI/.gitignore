@@ -1,8 +1,33 @@
-**__pycache__
+# Python
+**/__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+
+# Testing / coverage
 .benchmark/
 .pytest_cache/
-**.log
 .coverage
-.idea
-**.mp4
-.vscode
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editors
+.idea/
+.vscode/
+
+# Logs & local output
+*.log
+*.mp4
+
+# Stray sandbox artifacts
+TEST_WRITE
+
+# Docker / OS
+.DS_Store
+Thumbs.db

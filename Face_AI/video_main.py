@@ -1,6 +1,7 @@
 # ---- coding: utf-8 ----
 # ===================================================
-# Author: Susanta Biswas
+# Author: HarshaVardhan3002
+# Repo:   https://github.com/HarshaVardhan3002/Face_AI
 # ===================================================
 """Description: Class with methods to do emotion analysis
 on video or webcam feed.

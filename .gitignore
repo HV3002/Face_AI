@@ -1,0 +1,25 @@
+# Python
+**/__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editors
+.idea/
+.vscode/
+
+# Logs & local output
+*.log
+
+# Stray sandbox artifacts
+TEST_WRITE
+**/TEST_WRITE
+
+# OS
+.DS_Store
+Thumbs.db

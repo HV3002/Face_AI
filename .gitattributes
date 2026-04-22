@@ -1,0 +1,13 @@
+# Keep text files checked out with LF line endings regardless of platform.
+* text=auto eol=lf
+
+# Binary assets - never try to diff or normalise these.
+*.h5    binary
+*.dat   binary
+*.pb    binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.JPG   binary
+*.mp4   binary
+*.ttf   binary

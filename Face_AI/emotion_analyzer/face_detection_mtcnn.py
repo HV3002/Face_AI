@@ -1,6 +1,7 @@
 # ---- coding: utf-8 ----
 # ===================================================
-# Author: Susanta Biswas
+# Author: HarshaVardhan3002
+# Repo:   https://github.com/HarshaVardhan3002/Face_AI
 # ===================================================
 """Description: Class for face detection. Uses a MTCNN 
 based neural network to get the bounding box coordinates 
