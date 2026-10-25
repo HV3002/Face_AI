@@ -2,7 +2,7 @@
 
 # Face_AI — Real-Time Facial Emotion Recognition
 
-**A production-style computer-vision pipeline that detects human faces in a live video stream and classifies their emotion across seven categories — wrapped in a recruiter-friendly web UI.**
+**A production-style computer-vision pipeline that detects human faces in a live video stream and classifies their emotion across seven categories — with a browser demo you can run in one command.**
 
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
@@ -19,7 +19,7 @@
 
 **Face_AI** is a Real-Time Facial Expression Recognition (FER) framework that I engineered as an end-to-end computer-vision product — from the model pipeline all the way to a browser-based demo. It detects faces in images or webcam frames and classifies them into one of **seven emotions**: *Angry, Disgusted, Fearful, Happy, Sad, Surprised, Neutral*.
 
-A lightweight Flask-based **Web UI** ships with the repo so anyone — including recruiters — can clone, run one command, and try the model in their browser. No desktop windows, no GUI toolkit headaches.
+A lightweight Flask-based **Web UI** ships with the repo, so you can clone it, run one command and try the model in your browser. No desktop windows, no GUI toolkit setup.
 
 | | |
 |---|---|
@@ -29,13 +29,12 @@ A lightweight Flask-based **Web UI** ships with the repo so anyone — including
 | **Approach** | CNN on FER-2013-style 48×48 grayscale face crops |
 | **Inputs** | Webcam stream, uploaded images, or recorded videos |
 | **Outputs** | Bounding boxes + per-emotion confidence scores |
-| **Runtime** | <50 ms per frame on CPU for typical 720p input |
 
 ---
 
 ## Why this project
 
-Emotion recognition is a classic showcase for a full ML engineering loop: data prep → model training → inference optimisation → deployment → UX. In this repo I wanted to demonstrate all five stages, not just the model. That's why it ships with a pluggable face-detector layer, test suite, Docker image, CI workflows, **and** a recruiter-facing web demo.
+Emotion recognition is a classic showcase for a full ML engineering loop: data prep → model training → inference optimisation → deployment → UX. In this repo I wanted to demonstrate all five stages, not just the model. That's why it ships with a pluggable face-detector layer, test suite, Docker image, CI workflows, **and** a browser demo.
 
 ---
 
@@ -64,7 +63,7 @@ The pipeline has three swappable stages:
 
 ---
 
-## Quick start for recruiters
+## Quick start
 
 If you just want to see it work, this is the shortest path — **3 commands, runs in your browser**:
 
@@ -104,7 +103,7 @@ python video_main.py
 ```
 Face_AI/
 ├── Face_AI/                    # Application source
-│   ├── app.py                  # Flask web UI (recruiter demo)
+│   ├── app.py                  # Flask web UI (browser demo)
 │   ├── templates/              # HTML templates for the UI
 │   ├── static/                 # CSS / JS for the UI
 │   ├── video_main.py           # Classic desktop webcam entry point
@@ -123,7 +122,6 @@ Face_AI/
 
 ## Results
 
-- Sub-50 ms per-frame inference on CPU for 720p input with dlib HOG.
 - 7-way classification on FER-2013-style inputs.
 - Graceful handling of multi-face frames: the UI draws bounding boxes for everyone and displays the confidence chart for the most prominent face.
 
@@ -133,7 +131,7 @@ Face_AI/
 
 - **Pluggable face detectors.** Real products don't pick one detector and ship. Dlib HOG wins on CPU latency; MTCNN wins on small faces; OpenCV DNN wins on portability. All three are behind one interface so you can A/B test with a flag.
 - **Separating detection cadence from render cadence.** The classifier only runs every N frames (`detection_interval`). The bounding box annotation continues on every frame. This is why the webcam feels smooth instead of "chunky".
-- **Browser-based demo instead of a desktop window.** A recruiter opening `video_main.py` on a locked-down laptop often can't get a cv2 window to show up. A Flask + `<video>` + `MediaDevices.getUserMedia()` demo just works.
+- **Browser-based demo instead of a desktop window.** On a locked-down laptop, `video_main.py` often cannot open a cv2 window. A Flask + `<video>` + `MediaDevices.getUserMedia()` demo just works.
 
 ---
 
