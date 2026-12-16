@@ -23,8 +23,8 @@ A lightweight Flask-based **Web UI** ships with the repo, so you can clone it, r
 
 | | |
 |---|---|
-| **Author** | [HarshaVardhan3002](https://github.com/HarshaVardhan3002) |
-| **Repo** | https://github.com/HarshaVardhan3002/Face_AI |
+| **Author** | [HV3002](https://github.com/HV3002) |
+| **Repo** | https://github.com/HV3002/Face_AI |
 | **Problem** | Real-time multi-class emotion classification from video |
 | **Approach** | CNN on FER-2013-style 48×48 grayscale face crops |
 | **Inputs** | Webcam stream, uploaded images, or recorded videos |
@@ -68,7 +68,7 @@ The pipeline has three swappable stages:
 If you just want to see it work, this is the shortest path — **3 commands, runs in your browser**:
 
 ```bash
-git clone https://github.com/HarshaVardhan3002/Face_AI.git
+git clone https://github.com/HV3002/Face_AI.git
 cd Face_AI/Face_AI
 pip install -r requirements.txt
 python app.py
@@ -157,4 +157,4 @@ Covers the three face-detector backends and media utilities. CI runs on every pu
 
 ## License
 
-MIT © 2026 [HarshaVardhan3002](https://github.com/HarshaVardhan3002) — see [LICENSE](./LICENSE).
+MIT © 2026 [HV3002](https://github.com/HV3002) — see [LICENSE](./LICENSE).

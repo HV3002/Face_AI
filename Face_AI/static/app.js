@@ -1,6 +1,6 @@
 // ===================================================
 // Face_AI web demo front-end
-// Author: HarshaVardhan3002
+// Author: HV3002
 // ===================================================
 
 const EMOTIONS = ["Angry", "Disgusted", "Fearful", "Happy", "Sad", "Surprised", "Neutral"];

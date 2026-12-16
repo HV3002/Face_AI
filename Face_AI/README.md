@@ -12,4 +12,4 @@ python app.py              # -> http://localhost:5000   (web UI for recruiters)
 python video_main.py       # classic desktop webcam window
 ```
 
-Built and maintained by [HarshaVardhan3002](https://github.com/HarshaVardhan3002).
+Built and maintained by [HV3002](https://github.com/HV3002).

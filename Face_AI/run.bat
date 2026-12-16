@@ -1,7 +1,7 @@
 @echo off
 REM ===================================================
 REM One-command launcher for the Face_AI web demo (Windows).
-REM Author: HarshaVardhan3002
+REM Author: HV3002
 REM ===================================================
 cd /d "%~dp0"
 

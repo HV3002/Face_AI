@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ===================================================
 # One-command launcher for the Face_AI web demo.
-# Author: HarshaVardhan3002
+# Author: HV3002
 # ===================================================
 set -euo pipefail
 

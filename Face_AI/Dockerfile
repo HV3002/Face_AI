@@ -1,7 +1,7 @@
 # ===================================================
 # Face_AI - production image (Flask web UI + CNN inference)
-# Author: HarshaVardhan3002
-# Repo:   https://github.com/HarshaVardhan3002/Face_AI
+# Author: HV3002
+# Repo:   https://github.com/HV3002/Face_AI
 # ===================================================
 FROM python:3.9-slim
 
